@@ -3,23 +3,26 @@ name: Extension Platform
 on:
   pull_request:
     paths:
-      - 'extensions/platform/**'
-      - 'package.json'
-      - 'package-lock.json'
+      - 'AuraSafe/extensions/platform/**'
+      - 'AuraSafe/package.json'
+      - 'AuraSafe/package-lock.json'
       - '.github/workflows/extension-platform.yml'
   push:
     branches:
       - main
     paths:
-      - 'extensions/platform/**'
-      - 'package.json'
-      - 'package-lock.json'
+      - 'AuraSafe/extensions/platform/**'
+      - 'AuraSafe/package.json'
+      - 'AuraSafe/package-lock.json'
       - '.github/workflows/extension-platform.yml'
 
 jobs:
   validate:
     name: Validate extension packages
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: AuraSafe
 
     steps:
       - name: Checkout
@@ -30,6 +33,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
+          cache-dependency-path: AuraSafe/package-lock.json
 
       - name: Install dependencies
         run: npm ci
@@ -41,4 +45,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: aurasafe-extension-packages
-          path: release/extensions/packages/*
+          path: AuraSafe/release/extensions/packages/*
